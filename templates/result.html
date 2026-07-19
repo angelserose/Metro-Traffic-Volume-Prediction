@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prediction &middot; Metro Traffic Forecaster</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body> 
+
+  <div class="road-marking"></div>
+
+  <main class="wrap">
+    <header class="hero">
+      <span class="eyebrow">Prediction</span>
+      <h1>Estimated Traffic<br>Volume</h1>
+    </header>
+
+    <section class="panel result-panel level-{{ level|lower }}">
+      <div class="result-figure">
+        <span class="result-number">{{ "{:,}".format(prediction) }}</span>
+        <span class="result-unit">vehicles / hour</span>
+      </div>
+      <span class="badge">{{ level }} traffic</span>
+
+      <table class="inputs-table">
+        <tbody>
+          <tr><th>Date &amp; time</th><td>{{ inputs.date_time }}</td></tr>
+          <tr><th>Weather</th><td>{{ inputs.weather_main }}</td></tr>
+          <tr><th>Temperature</th><td>{{ inputs.temp }} &deg;C</td></tr>
+          <tr><th>Rain (1h)</th><td>{{ inputs.rain_1h }} mm</td></tr>
+          <tr><th>Snow (1h)</th><td>{{ inputs.snow_1h }} mm</td></tr>
+          <tr><th>Cloud cover</th><td>{{ inputs.clouds_all }}%</td></tr>
+          <tr><th>Public holiday</th><td>{{ inputs.is_holiday }}</td></tr>
+        </tbody>
+      </table>
+
+      <a href="/" class="cta cta-secondary">&larr; Run another prediction</a>
+    </section>
+  </main>
+
+  <footer class="foot">Trained &amp; served locally &middot; scikit-learn</footer>
+</body>
+</html>

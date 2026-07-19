@@ -1,0 +1,334 @@
+/* ============================================================
+   Metro Traffic Forecaster — design tokens
+   Palette:  #14171A asphalt / #1E2226 panel / #F4B400 lane-amber
+             #2F9E44 sign-green / #F08C00 sign-amber / #E03131 sign-red
+             #EDEDED ink / #8A8F98 muted
+   Type:     Oswald (display, condensed highway-sign feel)
+             Inter (body/labels) · JetBrains Mono (data/numbers)
+   Signature: dashed amber lane-marking rule used as a recurring divider
+   ============================================================ */
+
+:root {
+  --asphalt: #14171a;
+  --panel: #1e2226;
+  --panel-border: #2b3036;
+  --amber: #f4b400;
+  --amber-dim: #7a5c00;
+  --green: #2f9e44;
+  --orange: #f08c00;
+  --red: #e03131;
+  --ink: #edeeee;
+  --muted: #8a8f98;
+
+  --font-display: 'Oswald', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--asphalt);
+  color: var(--ink);
+  font-family: var(--font-body);
+  min-height: 100vh;
+}
+
+body {
+  background-image:
+    radial-gradient(circle at 15% 0%, rgba(244, 180, 0, 0.05), transparent 45%),
+    radial-gradient(circle at 85% 100%, rgba(244, 180, 0, 0.04), transparent 40%);
+}
+
+/* ---- signature element: dashed lane-marking rule ---- */
+.road-marking {
+  height: 6px;
+  width: 100%;
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--amber) 0px,
+    var(--amber) 46px,
+    transparent 46px,
+    transparent 84px
+  );
+  opacity: 0.9;
+}
+
+.wrap {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 56px 24px 40px;
+}
+
+/* ---- hero ---- */
+.hero { margin-bottom: 36px; }
+
+.eyebrow {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--amber);
+  border: 1px solid var(--amber-dim);
+  padding: 4px 10px;
+  border-radius: 3px;
+  margin-bottom: 18px;
+}
+
+h1 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 44px;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  margin: 0 0 14px;
+  text-transform: uppercase;
+}
+
+.lede {
+  color: var(--muted);
+  font-size: 15.5px;
+  line-height: 1.55;
+  max-width: 46ch;
+  margin: 0;
+}
+
+/* ---- panel / form ---- */
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: 10px;
+  padding: 28px;
+  position: relative;
+}
+
+.panel::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 28px; right: 28px;
+  height: 3px;
+  background-image: repeating-linear-gradient(
+    90deg, var(--amber) 0 18px, transparent 18px 34px
+  );
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 20px;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+label output {
+  font-family: var(--font-mono);
+  color: var(--amber);
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.hint {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+input[type="number"],
+input[type="datetime-local"],
+select {
+  background: var(--asphalt);
+  border: 1px solid var(--panel-border);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 15px;
+  padding: 11px 12px;
+  border-radius: 6px;
+  outline: none;
+  width: 100%;
+  transition: border-color 0.15s ease;
+}
+
+input[type="number"]:focus,
+input[type="datetime-local"]:focus,
+select:focus {
+  border-color: var(--amber);
+}
+
+select {
+  font-family: var(--font-body);
+  font-weight: 500;
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%),
+                     linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+  background-position: calc(100% - 18px) center, calc(100% - 13px) center;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--amber);
+  cursor: pointer;
+}
+
+.checkbox-field {
+  justify-content: center;
+}
+
+.checkbox-label {
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  text-transform: none;
+  font-size: 15px;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.checkbox-label input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--amber);
+}
+
+.cta {
+  display: block;
+  width: 100%;
+  text-align: center;
+  background: var(--amber);
+  color: #1a1a1a;
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: none;
+  border-radius: 6px;
+  padding: 14px;
+  cursor: pointer;
+  margin-top: 8px;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.cta:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(244, 180, 0, 0.25);
+}
+
+.cta-secondary {
+  background: transparent;
+  color: var(--amber);
+  border: 1px solid var(--amber-dim);
+  margin-top: 24px;
+}
+
+.cta-secondary:hover {
+  box-shadow: none;
+  border-color: var(--amber);
+}
+
+/* ---- result page ---- */
+.result-panel {
+  text-align: center;
+}
+
+.result-figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 14px 0 6px;
+}
+
+.result-number {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 56px;
+  color: var(--ink);
+  line-height: 1;
+}
+
+.result-unit {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.badge {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-weight: 600;
+}
+
+.level-light .badge { background: rgba(47, 158, 68, 0.15); color: var(--green); border: 1px solid var(--green); }
+.level-moderate .badge { background: rgba(240, 140, 0, 0.15); color: var(--orange); border: 1px solid var(--orange); }
+.level-heavy .badge { background: rgba(224, 49, 49, 0.15); color: var(--red); border: 1px solid var(--red); }
+
+.inputs-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 28px;
+  font-size: 14px;
+}
+
+.inputs-table tr { border-top: 1px solid var(--panel-border); }
+.inputs-table tr:first-child { border-top: none; }
+
+.inputs-table th, .inputs-table td {
+  text-align: left;
+  padding: 10px 4px;
+}
+
+.inputs-table th {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.inputs-table td {
+  font-family: var(--font-mono);
+  text-align: right;
+}
+
+/* ---- footer ---- */
+.foot {
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  padding: 20px 0 40px;
+}
+
+/* ---- responsive ---- */
+@media (max-width: 560px) {
+  h1 { font-size: 34px; }
+  .grid-2 { grid-template-columns: 1fr; }
+  .wrap { padding: 40px 18px 30px; }
+}

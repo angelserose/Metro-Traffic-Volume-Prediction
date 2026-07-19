@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en"> 
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Metro Traffic Forecaster</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+  <div class="road-marking"></div>
+
+  <main class="wrap">
+    <header class="hero">
+      <span class="eyebrow">I-94 &middot; Minneapolis&ndash;St&nbsp;Paul</span>
+      <h1>Metro Traffic<br>Forecaster</h1>
+      <p class="lede">Describe the conditions on the road and get a predicted westbound
+        hourly traffic volume, powered by a Random-Forest model trained on
+        five years of interstate sensor data.</p>
+    </header>
+
+    <form class="panel" action="/predict" method="post">
+
+      <div class="field">
+        <label for="date_time">Date &amp; time</label>
+        <input type="datetime-local" id="date_time" name="date_time" required>
+        <span class="hint">Sets hour, weekday, month &amp; weekend automatically</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="weather_main">Weather condition</label>
+          <select id="weather_main" name="weather_main" required>
+            {% for w in weather_categories %}
+            <option value="{{ w }}" {% if w == 'Clear' %}selected{% endif %}>{{ w }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="field checkbox-field">
+          <label class="checkbox-label" for="is_holiday">
+            <input type="checkbox" id="is_holiday" name="is_holiday">
+            <span>Public holiday</span>
+          </label>
+          <span class="hint">Check if this date is a US federal holiday</span>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="temp">Temperature (&deg;C)</label>
+          <input type="number" id="temp" name="temp" step="0.1" value="15" required>
+        </div>
+        <div class="field">
+          <label for="rain_1h">Rain, last hour (mm)</label>
+          <input type="number" id="rain_1h" name="rain_1h" step="0.1" min="0" value="0">
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="snow_1h">Snow, last hour (mm)</label>
+          <input type="number" id="snow_1h" name="snow_1h" step="0.01" min="0" value="0">
+        </div>
+        <div class="field">
+          <label for="clouds_all">
+            Cloud cover
+            <output id="clouds_out">50%</output>
+          </label>
+          <input type="range" id="clouds_all" name="clouds_all" min="0" max="100" value="50"
+                 oninput="clouds_out.value = this.value + '%'">
+        </div>
+      </div>
+
+      <button type="submit" class="cta">Predict traffic volume &rarr;</button>
+    </form>
+  </main>
+
+  <footer class="foot">Trained &amp; served locally &middot; scikit-learn</footer>
+</body>
+</html>
